@@ -1,0 +1,16 @@
+{
+  "source": "/Users/anubis/IdeaProjects/MyGitHub/clipboard4mac/Clipboard4Mac/Clipboard4MacApp.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Clipboard4Mac"
+      },
+      {
+        "comment": "",
+        "key": "Hello"
+      }
+    ]
+  },
+  "version": 1
+}

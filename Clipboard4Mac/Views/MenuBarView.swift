@@ -8,6 +8,7 @@ struct MenuBarView: View {
     @FocusState private var isSearchFocused: Bool
 
     @ObservedObject var store: HistoryStore
+    @ObservedObject var appState: AppState
     let onCopy: (ClipboardItem) -> Void
     let onClose: () -> Void
 
@@ -86,6 +87,7 @@ struct MenuBarView: View {
         }
         .frame(width: 320, height: 400)
         .onAppear {
+            appState.setupIfNeeded(store: store)
             isSearchFocused = true
             Task {
                 items = await store.loadRecent(count: 50)
