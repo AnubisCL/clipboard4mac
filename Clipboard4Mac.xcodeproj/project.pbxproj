@@ -1,0 +1,315 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 50;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		11DF920D73B20B459C1B721D6A31952A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3157408A2689301063D4AC9ED76AEAC5 /* Assets.xcassets */; };
+		6E69F5AFD36FF02B11D67745639E98AB /* Clipboard4MacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDB260763E5E4A20DB107AB31E869A6 /* Clipboard4MacApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		EB3513C009055849635F51EF726BC0CC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 47D65937C4C9AD09ED14994907701EA3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 84DA746B1250CFF29C24148DC640063E;
+			remoteInfo = Clipboard4Mac;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		02B22AB84AB9E4F66B02F099D638FF16 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1BDB260763E5E4A20DB107AB31E869A6 /* Clipboard4MacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clipboard4MacApp.swift; sourceTree = "<group>"; };
+		3157408A2689301063D4AC9ED76AEAC5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		70F1D51BCBA460CC4F9A023AF07C7FA1 /* Clipboard4MacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Clipboard4MacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F328823240E2DD5B98B0310AEF4EE07C /* Clipboard4Mac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Clipboard4Mac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		077DD6C74B6AA69CB3642BD48FFB955A = {
+			isa = PBXGroup;
+			children = (
+				1AF8FA19F011AA592ACE847B17DD0BB8 /* Clipboard4Mac */,
+				A2ABEC557B44BB2F700056A43453E356 /* Clipboard4MacTests */,
+				166C965D322029A3532C32D42D021B41 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		166C965D322029A3532C32D42D021B41 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F328823240E2DD5B98B0310AEF4EE07C /* Clipboard4Mac.app */,
+				70F1D51BCBA460CC4F9A023AF07C7FA1 /* Clipboard4MacTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1AF8FA19F011AA592ACE847B17DD0BB8 /* Clipboard4Mac */ = {
+			isa = PBXGroup;
+			children = (
+				3157408A2689301063D4AC9ED76AEAC5 /* Assets.xcassets */,
+				1BDB260763E5E4A20DB107AB31E869A6 /* Clipboard4MacApp.swift */,
+				02B22AB84AB9E4F66B02F099D638FF16 /* Info.plist */,
+				4DF5C3190F5E90F157B1CE7CCA234D0C /* Models */,
+				5250605F89D01EDDA2FCB0E73DD47397 /* Resources */,
+				C933C609B8BF85F6C023E2B9B55D52C6 /* Services */,
+				EA6A42CF19D010DD4D33ACBAE6B56FE9 /* Views */,
+			);
+			path = Clipboard4Mac;
+			sourceTree = "<group>";
+		};
+		4DF5C3190F5E90F157B1CE7CCA234D0C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		5250605F89D01EDDA2FCB0E73DD47397 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A2ABEC557B44BB2F700056A43453E356 /* Clipboard4MacTests */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Clipboard4MacTests;
+			sourceTree = "<group>";
+		};
+		C933C609B8BF85F6C023E2B9B55D52C6 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		EA6A42CF19D010DD4D33ACBAE6B56FE9 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		19734356A68B55724598D8208DFA72B5 /* Clipboard4MacTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 471BB9580F26992D97C67B563D255D27 /* Build configuration list for PBXNativeTarget "Clipboard4MacTests" */;
+			buildPhases = (
+				8F2EEF599E34C0BF6DB5DCAE138856F9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7363EC64D33964CB40740CBB96A5005B /* PBXTargetDependency */,
+			);
+			name = Clipboard4MacTests;
+			productName = Clipboard4MacTests;
+			productReference = 70F1D51BCBA460CC4F9A023AF07C7FA1 /* Clipboard4MacTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		84DA746B1250CFF29C24148DC640063E /* Clipboard4Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 770CCB3B9D1A0BE892B793ECFAF8301F /* Build configuration list for PBXNativeTarget "Clipboard4Mac" */;
+			buildPhases = (
+				AB0DBE5C40E02B0AC7EB2387817F65F2 /* Sources */,
+				C47A9B668444F2A4569B64F2B8095698 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Clipboard4Mac;
+			productName = Clipboard4Mac;
+			productReference = F328823240E2DD5B98B0310AEF4EE07C /* Clipboard4Mac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		47D65937C4C9AD09ED14994907701EA3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					19734356A68B55724598D8208DFA72B5 = {
+						TestTargetID = 84DA746B1250CFF29C24148DC640063E;
+					};
+					84DA746B1250CFF29C24148DC640063E = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 02C77FC2F0E99FF990EF0568611CBAB8 /* Build configuration list for PBXProject "Clipboard4Mac" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+			);
+			mainGroup = 077DD6C74B6AA69CB3642BD48FFB955A;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				84DA746B1250CFF29C24148DC640063E /* Clipboard4Mac */,
+				19734356A68B55724598D8208DFA72B5 /* Clipboard4MacTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C47A9B668444F2A4569B64F2B8095698 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				11DF920D73B20B459C1B721D6A31952A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8F2EEF599E34C0BF6DB5DCAE138856F9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB0DBE5C40E02B0AC7EB2387817F65F2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E69F5AFD36FF02B11D67745639E98AB /* Clipboard4MacApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7363EC64D33964CB40740CBB96A5005B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 84DA746B1250CFF29C24148DC640063E /* Clipboard4Mac */;
+			targetProxy = EB3513C009055849635F51EF726BC0CC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2C55CD419650AD05F39305F835B67E27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		2C97DC2258084E9DB45E3A8116912483 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		56E4BF3DE92CD1E6E479724706E31831 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				PRODUCT_BUNDLE_IDENTIFIER = com.clipboard4mac.tests;
+				PRODUCT_MODULE_NAME = Clipboard4MacTests;
+				PRODUCT_NAME = Clipboard4MacTests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Clipboard4Mac.app/Clipboard4Mac";
+				TEST_TARGET_NAME = Clipboard4Mac;
+			};
+			name = Release;
+		};
+		58DF61AC376087D82B6A3DB3E2D87DF1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				PRODUCT_BUNDLE_IDENTIFIER = com.clipboard4mac.tests;
+				PRODUCT_MODULE_NAME = Clipboard4MacTests;
+				PRODUCT_NAME = Clipboard4MacTests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Clipboard4Mac.app/Clipboard4Mac";
+				TEST_TARGET_NAME = Clipboard4Mac;
+			};
+			name = Debug;
+		};
+		C457D013A64CBC5DEB00E61DC1403A7C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Clipboard4Mac/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.clipboard4mac.app;
+				PRODUCT_MODULE_NAME = Clipboard4Mac;
+				PRODUCT_NAME = Clipboard4Mac;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
+			};
+			name = Debug;
+		};
+		D375E2D2EB318627C3543797A5C4EB4D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Clipboard4Mac/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.clipboard4mac.app;
+				PRODUCT_MODULE_NAME = Clipboard4Mac;
+				PRODUCT_NAME = Clipboard4Mac;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		02C77FC2F0E99FF990EF0568611CBAB8 /* Build configuration list for PBXProject "Clipboard4Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C55CD419650AD05F39305F835B67E27 /* Debug */,
+				2C97DC2258084E9DB45E3A8116912483 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		471BB9580F26992D97C67B563D255D27 /* Build configuration list for PBXNativeTarget "Clipboard4MacTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				58DF61AC376087D82B6A3DB3E2D87DF1 /* Debug */,
+				56E4BF3DE92CD1E6E479724706E31831 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "";
+		};
+		770CCB3B9D1A0BE892B793ECFAF8301F /* Build configuration list for PBXNativeTarget "Clipboard4Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C457D013A64CBC5DEB00E61DC1403A7C /* Debug */,
+				D375E2D2EB318627C3543797A5C4EB4D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "";
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 47D65937C4C9AD09ED14994907701EA3 /* Project object */;
+}

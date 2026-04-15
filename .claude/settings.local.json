@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xcodebuild -version)",
+      "Bash(swift --version)",
+      "Bash(xcodegen --version)",
+      "Bash(brew install:*)",
+      "Bash(mint install:*)",
+      "Read(//opt/homebrew/**)",
+      "Read(//Users/anubis/Library/**)",
+      "Bash(brew info:*)",
+      "Bash(xcodegen generate:*)",
+      "Bash(xcodebuild:*)"
+    ]
+  }
+}
