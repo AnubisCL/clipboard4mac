@@ -30,6 +30,7 @@ targets:
         ENABLE_PREVIEWS: YES
         SWIFT_EMIT_LOC_STRINGS: YES
         SWIFT_OBJC_BRIDGING_HEADER: ""
+        ENABLE_TESTABILITY: YES
     dependencies: []
 
   Clipboard4MacTests:
@@ -45,3 +46,16 @@ targets:
         PRODUCT_MODULE_NAME: Clipboard4MacTests
         PRODUCT_BUNDLE_IDENTIFIER: com.clipboard4mac.tests
         CODE_SIGN_IDENTITY: "-"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Clipboard4Mac.app/Contents/MacOS/Clipboard4Mac"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  Clipboard4Mac:
+    build:
+      targets:
+        Clipboard4Mac: all
+        Clipboard4MacTests: [test]
+    test:
+      targets:
+        - Clipboard4MacTests

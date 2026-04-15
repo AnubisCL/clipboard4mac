@@ -8,7 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		11DF920D73B20B459C1B721D6A31952A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3157408A2689301063D4AC9ED76AEAC5 /* Assets.xcassets */; };
+		1964DCB7FFC321BD764D0F94B729E321 /* ClipboardItemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAEB03A834F1CAD6B62AB6663F05368A /* ClipboardItemTests.swift */; };
 		6E69F5AFD36FF02B11D67745639E98AB /* Clipboard4MacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDB260763E5E4A20DB107AB31E869A6 /* Clipboard4MacApp.swift */; };
+		87D6A449F1805E8FD16D21AE400D7A3D /* ClipboardItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9967731A38C4F709DA64D05E60C6D140 /* ClipboardItem.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -26,6 +28,8 @@
 		1BDB260763E5E4A20DB107AB31E869A6 /* Clipboard4MacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clipboard4MacApp.swift; sourceTree = "<group>"; };
 		3157408A2689301063D4AC9ED76AEAC5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		70F1D51BCBA460CC4F9A023AF07C7FA1 /* Clipboard4MacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Clipboard4MacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9967731A38C4F709DA64D05E60C6D140 /* ClipboardItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardItem.swift; sourceTree = "<group>"; };
+		EAEB03A834F1CAD6B62AB6663F05368A /* ClipboardItemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardItemTests.swift; sourceTree = "<group>"; };
 		F328823240E2DD5B98B0310AEF4EE07C /* Clipboard4Mac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Clipboard4Mac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -65,6 +69,7 @@
 		4DF5C3190F5E90F157B1CE7CCA234D0C /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				9967731A38C4F709DA64D05E60C6D140 /* ClipboardItem.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -79,6 +84,7 @@
 		A2ABEC557B44BB2F700056A43453E356 /* Clipboard4MacTests */ = {
 			isa = PBXGroup;
 			children = (
+				EAEB03A834F1CAD6B62AB6663F05368A /* ClipboardItemTests.swift */,
 			);
 			path = Clipboard4MacTests;
 			sourceTree = "<group>";
@@ -181,6 +187,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1964DCB7FFC321BD764D0F94B729E321 /* ClipboardItemTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -189,6 +196,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6E69F5AFD36FF02B11D67745639E98AB /* Clipboard4MacApp.swift in Sources */,
+				87D6A449F1805E8FD16D21AE400D7A3D /* ClipboardItem.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -224,11 +232,13 @@
 		56E4BF3DE92CD1E6E479724706E31831 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.clipboard4mac.tests;
 				PRODUCT_MODULE_NAME = Clipboard4MacTests;
 				PRODUCT_NAME = Clipboard4MacTests;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Clipboard4Mac.app/Clipboard4Mac";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Clipboard4Mac.app/Contents/MacOS/Clipboard4Mac";
 				TEST_TARGET_NAME = Clipboard4Mac;
 			};
 			name = Release;
@@ -236,11 +246,13 @@
 		58DF61AC376087D82B6A3DB3E2D87DF1 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.clipboard4mac.tests;
 				PRODUCT_MODULE_NAME = Clipboard4MacTests;
 				PRODUCT_NAME = Clipboard4MacTests;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Clipboard4Mac.app/Clipboard4Mac";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Clipboard4Mac.app/Contents/MacOS/Clipboard4Mac";
 				TEST_TARGET_NAME = Clipboard4Mac;
 			};
 			name = Debug;
@@ -253,6 +265,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
 				INFOPLIST_FILE = Clipboard4Mac/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.clipboard4mac.app;
 				PRODUCT_MODULE_NAME = Clipboard4Mac;
@@ -270,6 +283,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
 				INFOPLIST_FILE = Clipboard4Mac/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.clipboard4mac.app;
 				PRODUCT_MODULE_NAME = Clipboard4Mac;
