@@ -7,6 +7,8 @@ final class GlobalShortcutMonitor {
 
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
+    private var fallbackGlobalMonitor: Any?
+    private var fallbackLocalMonitor: Any?
     private var keycode: UInt16 = 9 // V key
     private var modifiers: NSEvent.ModifierFlags = [.command, .option]
     private let action: () -> Void
@@ -37,23 +39,22 @@ final class GlobalShortcutMonitor {
         }
         stop()
 
-        // Use CGEvent tap — this intercepts events at the system level,
-        // allowing us to detect shortcuts even when other apps are focused.
+        // Use CGEvent tap with .defaultTap — this intercepts events at the
+        // system level, allowing us to detect AND consume shortcuts so they
+        // don't propagate to other apps (no conflicts).
         let eventMask: CGEventMask = (1 << CGEventType.keyDown.rawValue)
 
         guard let tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
-            options: .listenOnly, // don't block events — other apps still get them
+            options: .defaultTap,
             eventsOfInterest: eventMask,
             callback: { proxy, type, event, refcon -> Unmanaged<CGEvent>? in
                 guard let refcon else { return Unmanaged.passUnretained(event) }
 
-                // Get self from pointer
                 let monitor = Unmanaged<GlobalShortcutMonitor>.fromOpaque(refcon).takeUnretainedValue()
 
                 if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
-                    // Re-enable the tap — eventTap is set before the callback can fire
                     if let eventTap = monitor.eventTap {
                         CGEvent.tapEnable(tap: eventTap, enable: true)
                     }
@@ -70,6 +71,8 @@ final class GlobalShortcutMonitor {
                     Task { @MainActor in
                         monitor.action()
                     }
+                    // Return nil to consume the event — other apps won't see it
+                    return nil
                 }
 
                 return Unmanaged.passUnretained(event)
@@ -88,16 +91,36 @@ final class GlobalShortcutMonitor {
     }
 
     private func startFallback() {
-        // Fallback: use NSEvent monitors (less reliable but works without CGEvent tap)
+        // Remove old fallback monitors
+        if let monitor = fallbackGlobalMonitor {
+            NSEvent.removeMonitor(monitor)
+            fallbackGlobalMonitor = nil
+        }
+        if let monitor = fallbackLocalMonitor {
+            NSEvent.removeMonitor(monitor)
+            fallbackLocalMonitor = nil
+        }
+
         let keycode = self.keycode
         let modifiers = self.modifiers
         let action = self.action
 
-        _ = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { event in
+        // Global: fires when OTHER apps are focused
+        fallbackGlobalMonitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { event in
             if event.keyCode == keycode &&
                event.modifierFlags.intersection(.deviceIndependentFlagsMask) == modifiers {
                 Task { @MainActor in action() }
             }
+        }
+
+        // Local: fires when OUR app is focused
+        fallbackLocalMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            if event.keyCode == keycode &&
+               event.modifierFlags.intersection(.deviceIndependentFlagsMask) == modifiers {
+                Task { @MainActor in action() }
+                return nil // consume
+            }
+            return event
         }
     }
 
@@ -109,6 +132,14 @@ final class GlobalShortcutMonitor {
             }
             eventTap = nil
             runLoopSource = nil
+        }
+        if let monitor = fallbackGlobalMonitor {
+            NSEvent.removeMonitor(monitor)
+            fallbackGlobalMonitor = nil
+        }
+        if let monitor = fallbackLocalMonitor {
+            NSEvent.removeMonitor(monitor)
+            fallbackLocalMonitor = nil
         }
     }
 

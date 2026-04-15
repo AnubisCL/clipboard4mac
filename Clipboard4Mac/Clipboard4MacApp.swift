@@ -10,7 +10,6 @@ struct Clipboard4MacApp: App {
             Button("查看剪贴板记录") {
                 openHistoryWindow()
             }
-            .keyboardShortcut("v", modifiers: [.command, .option])
 
             Divider()
 
