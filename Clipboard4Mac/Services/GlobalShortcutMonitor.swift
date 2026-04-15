@@ -1,11 +1,12 @@
 import AppKit
 import Foundation
+import CoreGraphics
 
 @MainActor
 final class GlobalShortcutMonitor {
 
-    private var globalMonitor: Any?
-    private var localMonitor: Any?
+    private var eventTap: CFMachPort?
+    private var runLoopSource: CFRunLoopSource?
     private var keycode: UInt16 = 9 // V key
     private var modifiers: NSEvent.ModifierFlags = [.command, .option]
     private let action: () -> Void
@@ -31,41 +32,83 @@ final class GlobalShortcutMonitor {
 
     func start() {
         if !isAccessibilityGranted {
-            // Prompt user to grant Accessibility permission
             promptAccessibility()
             return
         }
         stop()
 
-        globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            guard let self else { return }
-            if event.keyCode == self.keycode &&
-               event.modifierFlags.intersection(.deviceIndependentFlagsMask) == self.modifiers {
-                Task { @MainActor in
-                    self.action()
+        // Use CGEvent tap — this intercepts events at the system level,
+        // allowing us to detect shortcuts even when other apps are focused.
+        let eventMask: CGEventMask = (1 << CGEventType.keyDown.rawValue)
+
+        guard let tap = CGEvent.tapCreate(
+            tap: .cgSessionEventTap,
+            place: .headInsertEventTap,
+            options: .listenOnly, // don't block events — other apps still get them
+            eventsOfInterest: eventMask,
+            callback: { proxy, type, event, refcon -> Unmanaged<CGEvent>? in
+                guard let refcon else { return Unmanaged.passUnretained(event) }
+
+                // Get self from pointer
+                let monitor = Unmanaged<GlobalShortcutMonitor>.fromOpaque(refcon).takeUnretainedValue()
+
+                if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+                    // Re-enable the tap — eventTap is set before the callback can fire
+                    if let eventTap = monitor.eventTap {
+                        CGEvent.tapEnable(tap: eventTap, enable: true)
+                    }
+                    return Unmanaged.passUnretained(event)
                 }
-            }
+
+                guard type == .keyDown else { return Unmanaged.passUnretained(event) }
+
+                let nsEvent = NSEvent(cgEvent: event)!
+                let eventKeycode = nsEvent.keyCode
+                let eventModifiers = nsEvent.modifierFlags.intersection(.deviceIndependentFlagsMask)
+
+                if eventKeycode == monitor.keycode && eventModifiers == monitor.modifiers {
+                    Task { @MainActor in
+                        monitor.action()
+                    }
+                }
+
+                return Unmanaged.passUnretained(event)
+            },
+            userInfo: Unmanaged.passUnretained(self).toOpaque()
+        ) else {
+            // Fallback to NSEvent monitors if CGEvent tap fails
+            startFallback()
+            return
         }
 
-        localMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            guard let self else { return event }
-            if event.keyCode == self.keycode &&
-               event.modifierFlags.intersection(.deviceIndependentFlagsMask) == self.modifiers {
-                self.action()
-                return nil
+        self.eventTap = tap
+        self.runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
+        CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
+        CGEvent.tapEnable(tap: tap, enable: true)
+    }
+
+    private func startFallback() {
+        // Fallback: use NSEvent monitors (less reliable but works without CGEvent tap)
+        let keycode = self.keycode
+        let modifiers = self.modifiers
+        let action = self.action
+
+        _ = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { event in
+            if event.keyCode == keycode &&
+               event.modifierFlags.intersection(.deviceIndependentFlagsMask) == modifiers {
+                Task { @MainActor in action() }
             }
-            return event
         }
     }
 
     func stop() {
-        if let globalMonitor {
-            NSEvent.removeMonitor(globalMonitor)
-            self.globalMonitor = nil
-        }
-        if let localMonitor {
-            NSEvent.removeMonitor(localMonitor)
-            self.localMonitor = nil
+        if let tap = eventTap {
+            CGEvent.tapEnable(tap: tap, enable: false)
+            if let source = runLoopSource {
+                CFRunLoopRemoveSource(CFRunLoopGetCurrent(), source, .commonModes)
+            }
+            eventTap = nil
+            runLoopSource = nil
         }
     }
 
