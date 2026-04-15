@@ -17,6 +17,16 @@ final class GlobalShortcutMonitor {
     init(action: @escaping () -> Void) {
         self.action = action
         loadShortcut()
+
+        // Listen for shortcut changes from SettingsView
+        NotificationCenter.default.addObserver(
+            forName: .shortcutDidChange, object: nil, queue: .main
+        ) { [weak self] notification in
+            guard let self,
+                  let keycode = notification.userInfo?["keycode"] as? Int,
+                  let modifiers = notification.userInfo?["modifiers"] as? Int else { return }
+            self.updateShortcut(keycode: UInt16(keycode), modifiers: NSEvent.ModifierFlags(rawValue: UInt(modifiers)))
+        }
     }
 
     func start() {
