@@ -20,7 +20,11 @@ final class GlobalShortcutMonitor {
     }
 
     func start() {
-        guard isAccessibilityGranted else { return }
+        if !isAccessibilityGranted {
+            // Prompt user to grant Accessibility permission
+            promptAccessibility()
+            return
+        }
         stop()
 
         globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] event in

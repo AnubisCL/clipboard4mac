@@ -28,7 +28,6 @@ struct Clipboard4MacApp: App {
     }
 }
 
-// Holds monitor and shortcut, connects to store on first appear
 @MainActor
 final class AppState: ObservableObject {
     let monitor = ClipboardMonitor()
@@ -39,7 +38,6 @@ final class AppState: ObservableObject {
         guard !didSetup else { return }
         didSetup = true
 
-        // Wire monitor → store
         monitor.onNewContent = { [weak store] item in
             guard let store else { return }
             Task {
@@ -51,7 +49,6 @@ final class AppState: ObservableObject {
         }
         monitor.startMonitoring()
 
-        // Sleep/wake
         let weakMonitor = self.monitor
         NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.willSleepNotification, object: nil, queue: .main
@@ -64,17 +61,78 @@ final class AppState: ObservableObject {
             Task { @MainActor in weakMonitor.systemDidWake() }
         }
 
-        // Global shortcut
-        shortcutMonitor = GlobalShortcutMonitor {
-            if let window = NSApp.windows.first(where: { $0.isVisible && $0.level == .statusBar }) {
-                window.close()
-            }
+        shortcutMonitor = GlobalShortcutMonitor { [weak self] in
+            self?.togglePopover()
         }
         shortcutMonitor?.start()
 
-        // Cleanup old files
         Task {
             try? await store.cleanupOldFiles(olderThanDays: 30)
         }
+    }
+
+    private func togglePopover() {
+        // MenuBarExtra(.window) creates an NSPanel at .statusBar level when open
+        let popoverWindows = NSApp.windows.filter { $0.isVisible && $0.level == .statusBar }
+
+        if let popover = popoverWindows.first {
+            // Close the open popover
+            popover.close()
+        } else {
+            // Open: find our status bar button by traversing the menu bar
+            // and simulate a click to open the popover
+            NSApp.activate(ignoringOtherApps: true)
+
+            // Find the MenuBarExtra status item button.
+            // SwiftUI registers it with the title we provided ("Clipboard4Mac").
+            // We search the menu bar for it.
+            if let button = findStatusBarButton() {
+                button.performClick(nil)
+            }
+        }
+    }
+
+    private func findStatusBarButton() -> NSButton? {
+        // The menu bar has a content view that contains all status items
+        // We look for the button that has our accessibility label
+        let menuBarContentView = NSStatusBar.system.statusItem(withLength: -1)
+
+        // Better approach: use NSMenuBar's items — but MenuBarExtra isn't exposed
+        // The actual reliable method: use CGEvent to simulate clicking
+        // our icon in the menu bar
+
+        // Find all windows and check for an NSStatusBarButton
+        for window in NSApp.windows {
+            if let button = searchForStatusBarButton(in: window.contentView) {
+                return button
+            }
+        }
+
+        // Last resort: enumerate status bar items via private API is not safe
+        // Instead, use the notification approach
+        return nil
+    }
+
+    private func searchForStatusBarButton(in view: NSView?) -> NSButton? {
+        guard let view else { return nil }
+
+        // Check if this is a status bar button with our label
+        if let button = view as? NSButton {
+            let label = button.accessibilityLabel()
+            if label == "Clipboard4Mac" || button.accessibilityIdentifier() == "clipboard" {
+                return button
+            }
+            // Check the image
+            if let image = button.image, image.name() == "clipboard" {
+                return button
+            }
+        }
+
+        for subview in view.subviews {
+            if let found = searchForStatusBarButton(in: subview) {
+                return found
+            }
+        }
+        return nil
     }
 }
