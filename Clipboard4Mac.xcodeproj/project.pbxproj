@@ -186,7 +186,6 @@
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				"zh-Hans",
 			);
 			mainGroup = 077DD6C74B6AA69CB3642BD48FFB955A;
@@ -304,7 +303,6 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_TESTABILITY = YES;
 				INFOPLIST_FILE = Clipboard4Mac/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				PRODUCT_BUNDLE_IDENTIFIER = com.clipboard4mac.app;
 				PRODUCT_MODULE_NAME = Clipboard4Mac;
 				PRODUCT_NAME = Clipboard4Mac;
@@ -323,7 +321,6 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_TESTABILITY = YES;
 				INFOPLIST_FILE = Clipboard4Mac/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				PRODUCT_BUNDLE_IDENTIFIER = com.clipboard4mac.app;
 				PRODUCT_MODULE_NAME = Clipboard4Mac;
 				PRODUCT_NAME = Clipboard4Mac;

@@ -8,7 +8,7 @@ struct Clipboard4MacApp: App {
     var body: some Scene {
         MenuBarExtra("Clipboard4Mac", systemImage: "clipboard") {
             Button("查看剪贴板记录") {
-                openHistoryWindow()
+                appState.openHistoryWindow(store: store)
             }
 
             Divider()
@@ -25,31 +25,8 @@ struct Clipboard4MacApp: App {
         }
         .menuBarExtraStyle(.menu)
 
-        // History window — single source of truth
-        Window("Clipboard4Mac - 剪贴板历史", id: "history") {
-            HistoryWindowContent(store: store, appState: appState)
-                .frame(width: 340, height: 450)
-        }
-        .windowResizability(.contentSize)
-        .defaultPosition(.topTrailing)
-
         Settings {
             SettingsView(store: store)
-        }
-    }
-
-    private func openHistoryWindow() {
-        // If window already exists and is visible, bring it to front
-        if let existingWindow = NSApp.windows.first(where: { $0.title == "Clipboard4Mac - 剪贴板历史" && $0.isVisible }) {
-            existingWindow.makeKeyAndOrderFront(nil)
-            return
-        }
-        // Open new window via SwiftUI
-        NSApp.activate(ignoringOtherApps: true)
-        // Use environment openWindow — but we're in App struct, not a View
-        // So we use NSApp to find and open it
-        if let windowScene = NSApp.windows.first(where: { $0.title == "Clipboard4Mac - 剪贴板历史" }) {
-            windowScene.makeKeyAndOrderFront(nil)
         }
     }
 }
@@ -161,10 +138,13 @@ final class AppState: ObservableObject {
     let monitor = ClipboardMonitor()
     private var shortcutMonitor: GlobalShortcutMonitor?
     private var didSetup = false
+    private var historyWindow: NSWindow?
+    private weak var currentStore: HistoryStore?
 
     func setupIfNeeded(store: HistoryStore) {
         guard !didSetup else { return }
         didSetup = true
+        currentStore = store
 
         monitor.onNewContent = { [weak store] item in
             guard let store else { return }
@@ -190,14 +170,12 @@ final class AppState: ObservableObject {
         }
 
         let historyWindowTitle = "Clipboard4Mac - 剪贴板历史"
-        shortcutMonitor = GlobalShortcutMonitor {
+        shortcutMonitor = GlobalShortcutMonitor { [weak self] in
+            guard let self else { return }
             if let window = NSApp.windows.first(where: { $0.title == historyWindowTitle && $0.isVisible }) {
                 window.close()
-            } else {
-                // Open the history window
-                NSApp.activate(ignoringOtherApps: true)
-                // Post notification to trigger window open
-                NotificationCenter.default.post(name: .openHistoryWindow, object: nil)
+            } else if let store = self.currentStore {
+                self.openHistoryWindow(store: store)
             }
         }
         shortcutMonitor?.start()
@@ -206,8 +184,31 @@ final class AppState: ObservableObject {
             try? await store.cleanupOldFiles(olderThanDays: 30)
         }
     }
-}
 
-extension Notification.Name {
-    static let openHistoryWindow = Notification.Name("com.clipboard4mac.openHistoryWindow")
+    func openHistoryWindow(store: HistoryStore) {
+        // If window already exists and is visible, bring it to front
+        if let window = historyWindow, window.isVisible {
+            window.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+
+        // Create new window
+        let contentView = HistoryWindowContent(store: store, appState: self)
+            .frame(width: 340, height: 450)
+
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 340, height: 450),
+            styleMask: [.titled, .closable, .resizable],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = "Clipboard4Mac - 剪贴板历史"
+        window.contentView = NSHostingView(rootView: contentView)
+        window.isReleasedWhenClosed = false
+        window.center()
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        historyWindow = window
+    }
 }

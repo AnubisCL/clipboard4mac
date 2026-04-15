@@ -10,7 +10,15 @@
       "Read(//Users/anubis/Library/**)",
       "Bash(brew info:*)",
       "Bash(xcodegen generate:*)",
-      "Bash(xcodebuild:*)"
+      "Bash(xcodebuild:*)",
+      "WebSearch",
+      "Bash(open:*)",
+      "Bash(pkill -f \"Clipboard4Mac\")",
+      "Bash(rm -f Clipboard4Mac.dmg)",
+      "Bash(mkdir -p dmg_temp)",
+      "Bash(cp -R Release/Clipboard4Mac.app dmg_temp/)",
+      "Bash(ln -sf /Applications dmg_temp/Applications)",
+      "Bash(hdiutil create:*)"
     ]
   }
 }
