@@ -73,11 +73,18 @@ import Combine
     func handleDuplicateIfNeeded(_ newItem: ClipboardItem) async -> Bool {
         let url = fileURL(for: Date())
         let items = await readItems(from: url)
-        guard let lastItem = items.last else { return false }
-        if lastItem.content == newItem.content {
-            return true
+        guard let lastIndex = items.indices.last, items[lastIndex].content == newItem.content else {
+            return false
         }
-        return false
+        // Update timestamp of the last item — replace with new item keeping same id
+        var updated = items
+        updated[lastIndex] = ClipboardItem(
+            content: newItem.content,
+            timestamp: newItem.timestamp,
+            id: items[lastIndex].id
+        )
+        try? await writeItems(updated, to: url)
+        return true
     }
 
     func clearToday() async throws {

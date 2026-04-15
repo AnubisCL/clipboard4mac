@@ -15,8 +15,6 @@ import Combine
         self.currentChangeCount = NSPasteboard.general.changeCount
     }
 
-    // MARK: - Monitoring lifecycle
-
     func startMonitoring() {
         guard !isMonitoring else { return }
         isMonitoring = true
@@ -24,7 +22,11 @@ import Combine
             withTimeInterval: 0.5,
             repeats: true
         ) { [weak self] _ in
-            self?.tick()
+            guard let self else { return }
+            // Dispatch to MainActor since this class is @MainActor isolated
+            Task { @MainActor in
+                self.tick()
+            }
         }
     }
 
@@ -40,8 +42,6 @@ import Combine
         let item = ClipboardItem(content: content)
         onNewContent?(item)
     }
-
-    // MARK: - Clipboard inspection
 
     func checkForChanges() -> Bool {
         let newCount = NSPasteboard.general.changeCount
@@ -63,8 +63,6 @@ import Combine
         }
         return text
     }
-
-    // MARK: - Sleep / Wake
 
     func systemWillSleep() {
         stopMonitoring()
