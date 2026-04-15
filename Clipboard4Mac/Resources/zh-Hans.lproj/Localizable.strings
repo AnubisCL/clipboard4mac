@@ -1,0 +1,28 @@
+/* Search */
+"Search clipboard history" = "搜索剪贴板历史";
+
+/* Actions */
+"Clear today's history" = "清除今天的历史";
+"Clear all history" = "清除所有历史";
+"Copy" = "复制";
+
+/* Settings */
+"Settings" = "设置";
+"Shortcut" = "快捷键";
+"Click to record shortcut" = "点击此处录制快捷键";
+"Login at startup" = "开机自动启动";
+
+/* Permissions */
+"Grant accessibility" = "需要辅助功能权限来使用全局快捷键";
+"Open System Settings" = "打开系统设置";
+
+/* Status */
+"No history" = "暂无记录";
+"Copied" = "已复制";
+
+/* Time */
+"Today" = "今天";
+"Yesterday" = "昨天";
+
+/* Shortcut recording */
+"Recording..." = "录制中...";
