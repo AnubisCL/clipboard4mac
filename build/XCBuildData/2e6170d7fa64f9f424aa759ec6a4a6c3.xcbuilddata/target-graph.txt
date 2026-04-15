@@ -1,2 +1,0 @@
-Target dependency graph (1 target)
-Target 'Clipboard4Mac' in project 'Clipboard4Mac' (no dependencies)
